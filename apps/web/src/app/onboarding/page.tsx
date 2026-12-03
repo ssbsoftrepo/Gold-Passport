@@ -72,6 +72,7 @@ function CompanyRegistration() {
 
 function CompanyForm({ app, onChange, reload }: { app: Application; onChange: (a: Application) => void; reload: () => Promise<void> }) {
   const { t, locale } = useI18n();
+  const { signOut } = useSession();
   const save = useAction();
   const [form, setForm] = useState({
     companyName: app.companyName ?? "",
@@ -123,7 +124,12 @@ function CompanyForm({ app, onChange, reload }: { app: Application; onChange: (a
             <h1>{t("onb.title")}</h1>
             <p>{t("onb.subtitle")}</p>
           </div>
-          <StatusTag status={app.status} />
+          <div className="row" style={{ alignItems: "center", gap: "1rem" }}>
+            <StatusTag status={app.status} />
+            <button className="btn btn-quiet" type="button" onClick={signOut}>
+              {t("common.signOut")}
+            </button>
+          </div>
         </header>
 
         <StatusNotice app={app} />

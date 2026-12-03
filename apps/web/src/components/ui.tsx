@@ -27,7 +27,7 @@ export function PageHead({ title, subtitle, children }: { title: string; subtitl
 export function Loading() {
   const { t } = useI18n();
   return (
-    <p className="muted" role="status">
+    <p className="muted" role="status" suppressHydrationWarning>
       {t("common.loading")}
     </p>
   );

@@ -95,6 +95,7 @@ export function useAction() {
     try {
       return await fn();
     } catch (e) {
+      console.error("[Action Error]", e);
       setError(e);
       return undefined;
     } finally {

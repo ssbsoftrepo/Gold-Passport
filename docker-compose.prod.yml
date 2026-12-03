@@ -1,0 +1,68 @@
+name: gold-passport
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 300M
+    environment:
+      POSTGRES_DB: goldpassport
+      POSTGRES_USER: goldpassport
+      POSTGRES_PASSWORD: goldpassport
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U goldpassport -d goldpassport"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 700M
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      JAVA_TOOL_OPTIONS: "-Xmx384m -Xms128m"
+      DB_URL: jdbc:postgresql://postgres:5432/goldpassport
+      DB_USERNAME: goldpassport
+      DB_PASSWORD: goldpassport
+      PMD_STORAGE_LOCAL_DIR: /app/data/storage
+      PMD_AUTH_CORS_ALLOWED_ORIGINS: "https://pmdgold.ssbsoft.com,http://pmdgold.ssbsoft.com,http://localhost:3000"
+    ports:
+      - "127.0.0.1:8085:8080"
+    volumes:
+      - storage:/app/data
+
+  web:
+    build:
+      context: apps/web
+      args:
+        NEXT_PUBLIC_API_BASE_URL: "https://pmdgold.ssbsoft.com"
+        NEXT_PUBLIC_RELEASE_PHASE: "1"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 400M
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  pgdata:
+  storage:

@@ -567,6 +567,9 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
         const message = (e as { message?: string }).message;
         if (message) return message;
       }
+      if (e instanceof Error && e.message) {
+        return e.message;
+      }
       return translate(locale, "errors.generic");
     };
     return { locale, setLocale, t, tError };
