@@ -1,6 +1,6 @@
 import { gated } from "@/components/ComingSoon";
 import { useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { PendingBanner } from "@/components/TabsLayout";
 import { Body, Button, ErrorNotice, Field, Muted, Notice, Row, Screen, Section, Stamp, StatusTag } from "@/components/ui";
@@ -10,7 +10,7 @@ import { formatDateTime, formatNumber, parseDecimal } from "@/lib/format";
 import { useAction, useScreenData } from "@/lib/hooks";
 import { isEnabled } from "@/lib/features";
 import { useI18n } from "@/lib/i18n";
-import { currentReading } from "@/lib/location";
+import { currentReading, requestLocationPermission } from "@/lib/location";
 import { useOutbox } from "@/lib/outbox";
 import { space, type } from "@/lib/theme";
 
@@ -29,6 +29,12 @@ function LotDetail() {
   const [queued, setQueued] = useState(false);
   const [lab, setLab] = useState({ labName: "", purity: "", weight: "" });
   const [report, setReport] = useState<UploadFile | null>(null);
+
+  useEffect(() => {
+    if (lot?.status === "OPEN") {
+      void requestLocationPermission();
+    }
+  }, [lot?.status]);
 
   if (!lot) {
     return (
