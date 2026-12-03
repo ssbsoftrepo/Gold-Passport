@@ -8,7 +8,7 @@ export function ComingSoon() {
   return (
     <Screen title={t("tabs.home")}>
       <Notice kind="good">{t("soon.title")}</Notice>
-      <Body>{t("soon.body")}</Body>
+      <Body>{t(isEnabled("batches") ? "soon.bodyTrips" : "soon.body")}</Body>
     </Screen>
   );
 }

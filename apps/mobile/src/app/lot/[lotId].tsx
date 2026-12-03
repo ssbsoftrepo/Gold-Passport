@@ -8,6 +8,7 @@ import { api, call, uploadMultipart, type Schemas, type UploadFile } from "@/lib
 import { pickDocument, takePhoto } from "@/lib/capture";
 import { formatDateTime, formatNumber, parseDecimal } from "@/lib/format";
 import { useAction, useScreenData } from "@/lib/hooks";
+import { isEnabled } from "@/lib/features";
 import { useI18n } from "@/lib/i18n";
 import { currentReading } from "@/lib/location";
 import { useOutbox } from "@/lib/outbox";
@@ -80,8 +81,9 @@ function LotDetail() {
       <View style={{ gap: space.sm }}>
         <Stamp size={type.hero}>{lot.code}</Stamp>
         <StatusTag status={lot.status} />
-        <Muted>{t("lot.passportHint")}</Muted>
+        <Muted>{t(isEnabled("publicPassport") ? "lot.passportHint" : "lot.codeHint")}</Muted>
       </View>
+      {lot.status === "READY_FOR_TRANSPORT" && !isEnabled("transport") && <Notice kind="good">{t("lot.transportSoon")}</Notice>}
       <ErrorNotice error={action.error ?? error} staleSince={action.error ? null : staleSince} />
       {queued && <Notice kind="wait">{t("common.offlineSaved")}</Notice>}
       <PendingBanner scope={`lot:${lot.id}`} />

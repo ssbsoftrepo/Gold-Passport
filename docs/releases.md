@@ -26,13 +26,23 @@ In a Phase 1 build:
   an approved plant sees "Your account is approved" until its pages are released;
 - a link to a hidden page (an old notification, a bookmark) shows "not available yet" instead.
 
+In a Phase 2 build (the current production release):
+- the miner's home tab is Lots: new lot, extraction photos with GPS, close, then the miner's lab
+  result. A lot then shows *Ready for transport* with a note that transport comes soon;
+- the lot code is described as identifying the batch, not the public passport (a later feature);
+- an approved transporter's home still shows "Your account is approved", now promising trips only;
+- PMD's menu adds Lots. The status filter offers open, closed and ready only; a lot's page shows
+  the miner's figures, photos and custody ledger, without the plant's lab, payment or the public
+  passport link;
+- a plant still sees "Your account is approved".
+
 ## Building a release
 
 Set the phase when building. Without it, every feature shows (development, demos, the field
 trial).
 
 **Phone app:** `EXPO_PUBLIC_RELEASE_PHASE` in the EAS profile. The `production` profile in
-`apps/mobile/eas.json` is set to `1`; raise it for each release. The `preview` profile (field
+`apps/mobile/eas.json` is set to `2`; raise it for each release. The `preview` profile (field
 trials) leaves it unset.
 
 ```bash

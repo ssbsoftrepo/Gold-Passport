@@ -9,8 +9,13 @@ describe("menus by release", () => {
     expect(visibleNav(ADMIN_NAV, phase(1)).map((i) => i.href)).toEqual(["/admin/onboarding", "/admin/users"]);
   });
 
+  it("adds lots for PMD in phase 2", () => {
+    expect(visibleNav(ADMIN_NAV, phase(2)).map((i) => i.href)).toEqual(["/admin/onboarding", "/admin/lots", "/admin/users"]);
+  });
+
   it("gives a plant no pages until its features are released", () => {
     expect(visibleNav(COLLECTOR_NAV, phase(1))).toEqual([]);
+    expect(visibleNav(COLLECTOR_NAV, phase(2))).toEqual([]);
     expect(visibleNav(COLLECTOR_NAV, phase(3)).map((i) => i.href)).toEqual(["/collector/transports", "/collector/partners"]);
   });
 
