@@ -17,7 +17,7 @@ jest.mock("@/lib/outbox", () => ({
   useOutbox: () => ({ items: [], syncing: false, needsSignIn: false, syncNow: jest.fn(), discard: jest.fn() }),
 }));
 
-// Spanish only until English is released, whatever the device's language.
+// Spanish first, even on this English test phone; English is one tap away in Profile and on the sign-in screen.
 const t = (key: string) => translate("es", key);
 
 async function show(ui: React.ReactElement) {
@@ -36,10 +36,11 @@ it("keeps a later phase's screen closed even if a link leads there", async () =>
   expect(await screen.findByText(t("soon.notYet"))).toBeTruthy();
 });
 
-it("leaves the profile without language choice, pending uploads or field report", async () => {
+it("offers the language switch, but no pending uploads or field report", async () => {
   await show(<ProfileScreen />);
   expect(await screen.findByText("Rosa Quispe")).toBeTruthy();
-  for (const key of ["profile.language", "profile.outbox", "profile.fieldReport"]) {
+  expect(screen.getByText(t("profile.language"))).toBeTruthy();
+  for (const key of ["profile.outbox", "profile.fieldReport"]) {
     expect(screen.queryByText(t(key))).toBeNull();
   }
 });

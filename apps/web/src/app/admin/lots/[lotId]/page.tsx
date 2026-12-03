@@ -7,6 +7,7 @@ import { LedgerTimeline, LotSummary } from "@/components/LotDetail";
 import { ErrorNotice, Loading } from "@/components/ui";
 import { api, call } from "@/lib/api";
 import { useLoad } from "@/lib/hooks";
+import { isEnabled } from "@/lib/features";
 import { useI18n } from "@/lib/i18n";
 
 export default function AdminLotDetail() {
@@ -24,10 +25,12 @@ export default function AdminLotDetail() {
       <LotSummary lot={lot} />
       <div className="split">
         <LedgerTimeline lotId={lot.id} />
-        <div className="stack">
-          <LabResultPanel lot={lot} mode="view" onChanged={reload} />
-          <SettlementPanel lot={lot} mode="view" onChanged={reload} />
-        </div>
+        {isEnabled("plantFlow") && (
+          <div className="stack">
+            <LabResultPanel lot={lot} mode="view" onChanged={reload} />
+            <SettlementPanel lot={lot} mode="view" onChanged={reload} />
+          </div>
+        )}
       </div>
     </>
   );

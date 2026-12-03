@@ -72,7 +72,7 @@ export const ENVIRONMENTS: Record<EnvironmentName, EnvironmentConfig> = {
     web: { cpu: 512, memoryMiB: 1024, desiredCount: 2 },
     evidence: { lockMode: "GOVERNANCE", retentionDays: 3650 },
     kycProvider: "stub",
-    releasePhase: "1",
+    releasePhase: "2",
     logRetentionDays: 365,
   },
 };

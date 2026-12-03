@@ -27,7 +27,7 @@ jest.mock("@/lib/session", () => ({
 }));
 
 const mockApi = (jest.requireMock("@/lib/api") as { api: Record<"GET" | "PUT" | "POST", jest.Mock> }).api;
-const t = (key: string) => translate("en", key);
+const t = (key: string) => translate("es", key);
 const ok = (data: unknown) => Promise.resolve({ data, response: { ok: true } });
 
 function application(overrides: Partial<Application> = {}): Application {
