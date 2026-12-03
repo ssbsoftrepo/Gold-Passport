@@ -16,7 +16,7 @@ const mockSignIn = jest.fn();
 jest.mock("@/lib/session", () => ({ useSession: () => ({ signIn: mockSignIn }) }));
 
 const mockApi = (jest.requireMock("@/lib/api") as { api: Record<"GET" | "POST" | "PUT", jest.Mock> }).api;
-const t = (key: string) => translate("en", key);
+const t = (key: string) => translate("es", key);
 const ok = (data: unknown) => Promise.resolve({ data, response: { ok: true } });
 const fail = (code: string) => Promise.resolve({ error: { code }, response: { ok: false } });
 
@@ -47,12 +47,12 @@ it("creates an account only with a PIN that follows the rules, typed twice", asy
   await fireEvent.changeText(field(t("login.choosePin")), "123456");
   await fireEvent.changeText(field(t("login.confirmPin")), "123456");
   await fireEvent.press(screen.getAllByText(t("login.createAccount")).at(-1)!);
-  expect(await screen.findByText(translate("en", "errors.PIN_NOT_ALLOWED"))).toBeTruthy();
+  expect(await screen.findByText(translate("es", "errors.PIN_NOT_ALLOWED"))).toBeTruthy();
 
   await fireEvent.changeText(field(t("login.choosePin")), "482915");
   await fireEvent.changeText(field(t("login.confirmPin")), "482916");
   await fireEvent.press(screen.getAllByText(t("login.createAccount")).at(-1)!);
-  expect(await screen.findByText(translate("en", "errors.PIN_MISMATCH"))).toBeTruthy();
+  expect(await screen.findByText(translate("es", "errors.PIN_MISMATCH"))).toBeTruthy();
   expect(mockApi.POST).not.toHaveBeenCalled();
 
   await fireEvent.changeText(field(t("login.confirmPin")), "482915");

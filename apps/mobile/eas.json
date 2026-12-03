@@ -14,7 +14,7 @@
       "android": { "buildType": "apk" },
       "env": {
         "EXPO_PUBLIC_API_BASE_URL": "https://pmdgold.ssbsoft.com",
-        "EXPO_PUBLIC_RELEASE_PHASE": "1",
+        "EXPO_PUBLIC_RELEASE_PHASE": "2",
         "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "staging",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       }
@@ -24,7 +24,7 @@
       "env": {
         "EXPO_PUBLIC_API_BASE_URL": "https://pmdgold.ssbsoft.com",
         "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "production",
-        "EXPO_PUBLIC_RELEASE_PHASE": "1",
+        "EXPO_PUBLIC_RELEASE_PHASE": "2",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       }
     }

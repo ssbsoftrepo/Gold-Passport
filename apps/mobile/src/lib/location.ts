@@ -3,6 +3,16 @@ import { record } from "./fieldLog";
 
 export type Reading = { latitude: number; longitude: number; accuracyMeters: number | null; recordedAt: string };
 
+/** Requests foreground location permission proactively (e.g. when opening a capture screen). */
+export async function requestLocationPermission(): Promise<boolean> {
+  try {
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    return status === "granted";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Current GPS reading. GPS works without mobile data, so this succeeds offline; the reading is
  * timestamped on the device and synced later by the outbox.

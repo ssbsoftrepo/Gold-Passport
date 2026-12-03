@@ -19,7 +19,7 @@ jest.mock("@/lib/outbox", () => ({
 }));
 
 // The test runtime reports an English device, so the screen opens in English.
-const t = (key: string) => translate("en", key);
+const t = (key: string) => translate("es", key);
 
 it("shares a field report without the user's name or number", async () => {
   resetFieldLogForTests();

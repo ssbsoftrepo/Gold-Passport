@@ -20,8 +20,8 @@ export const FEATURE_PHASE = {
   plantFlow: 4,
   /** Public Gold Passport page (later: a QR code on each batch). */
   publicPassport: LATER,
-  /** English alongside Spanish. */
-  english: LATER,
+  /** English alongside Spanish: a language switch in every release, for demos. */
+  english: 1,
   /** Location recorded along the road between pickup and delivery. */
   locationPings: LATER,
   /** Warning that the truck arrived far from where the gold was photographed. */

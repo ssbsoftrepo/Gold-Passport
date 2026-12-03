@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import Constants from "expo-constants";
+import Constants, { ExecutionEnvironment } from "expo-constants";
 import { api } from "./api";
 
 /**
@@ -17,8 +17,10 @@ function getNotifications(): typeof import("expo-notifications") | null {
   }
 }
 
-/** True when running inside Expo Go rather than a custom development build. */
-const isExpoGo = Constants.appOwnership === "expo";
+/** True when running inside Expo Go rather than a custom development/production build. */
+const isExpoGo =
+  Constants.executionEnvironment === ExecutionEnvironment.StoreClient ||
+  Constants.appOwnership === "expo";
 
 /**
  * Registers the native push token (FCM on Android, APNs on iOS) with the backend, which

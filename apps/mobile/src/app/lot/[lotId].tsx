@@ -1,6 +1,6 @@
 import { gated } from "@/components/ComingSoon";
 import { useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { PendingBanner } from "@/components/TabsLayout";
 import { Body, Button, ErrorNotice, Field, Muted, Notice, Row, Screen, Section, Stamp, StatusTag } from "@/components/ui";
@@ -8,8 +8,9 @@ import { api, call, uploadMultipart, type Schemas, type UploadFile } from "@/lib
 import { pickDocument, takePhoto } from "@/lib/capture";
 import { formatDateTime, formatNumber, parseDecimal } from "@/lib/format";
 import { useAction, useScreenData } from "@/lib/hooks";
+import { isEnabled } from "@/lib/features";
 import { useI18n } from "@/lib/i18n";
-import { currentReading } from "@/lib/location";
+import { currentReading, requestLocationPermission } from "@/lib/location";
 import { useOutbox } from "@/lib/outbox";
 import { space, type } from "@/lib/theme";
 
@@ -28,6 +29,12 @@ function LotDetail() {
   const [queued, setQueued] = useState(false);
   const [lab, setLab] = useState({ labName: "", purity: "", weight: "" });
   const [report, setReport] = useState<UploadFile | null>(null);
+
+  useEffect(() => {
+    if (lot?.status === "OPEN") {
+      void requestLocationPermission();
+    }
+  }, [lot?.status]);
 
   if (!lot) {
     return (
@@ -80,8 +87,9 @@ function LotDetail() {
       <View style={{ gap: space.sm }}>
         <Stamp size={type.hero}>{lot.code}</Stamp>
         <StatusTag status={lot.status} />
-        <Muted>{t("lot.passportHint")}</Muted>
+        <Muted>{t(isEnabled("publicPassport") ? "lot.passportHint" : "lot.codeHint")}</Muted>
       </View>
+      {lot.status === "READY_FOR_TRANSPORT" && !isEnabled("transport") && <Notice kind="good">{t("lot.transportSoon")}</Notice>}
       <ErrorNotice error={action.error ?? error} staleSince={action.error ? null : staleSince} />
       {queued && <Notice kind="wait">{t("common.offlineSaved")}</Notice>}
       <PendingBanner scope={`lot:${lot.id}`} />

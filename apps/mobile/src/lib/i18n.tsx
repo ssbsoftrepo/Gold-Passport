@@ -1,5 +1,4 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getLocales } from "expo-localization";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { isNetworkError } from "./api";
 import { isEnabled } from "./features";
@@ -34,6 +33,7 @@ const es = {
   "soon.title": "Tu cuenta está aprobada",
   "soon.body": "Pronto podrás registrar tus lotes y transportes desde aquí. Te avisaremos en Avisos cuando esté disponible.",
   "soon.notYet": "Esta función aún no está disponible.",
+  "soon.bodyTrips": "Pronto podrás registrar tus transportes desde aquí. Te avisaremos en Avisos cuando esté disponible.",
 
   "role.MINER": "Minero",
   "role.TRANSPORTER": "Transportista",
@@ -157,6 +157,8 @@ const es = {
   "lot.custodian": "En custodia de",
   "lot.code": "Código",
   "lot.passportHint": "Este código identifica tu oro en el pasaporte público.",
+  "lot.codeHint": "Este código identifica tu lote.",
+  "lot.transportSoon": "Tu lote está listo. Pronto podrás asignarle un transporte desde la app.",
 
   "transports.title": "Transportes",
   "transports.empty": "No hay transportes todavía.",
@@ -295,6 +297,7 @@ const en: Partial<Record<MessageKey, string>> = {
   "soon.title": "Your account is approved",
   "soon.body": "Soon you will record your batches and trips here. We will let you know in Inbox when it is available.",
   "soon.notYet": "This feature is not available yet.",
+  "soon.bodyTrips": "Soon you will record your trips here. We will let you know in Inbox when it is available.",
   "role.MINER": "Miner",
   "role.TRANSPORTER": "Transporter",
   "role.COLLECTOR": "Collector / Plant",
@@ -410,6 +413,8 @@ const en: Partial<Record<MessageKey, string>> = {
   "lot.custodian": "Held by",
   "lot.code": "Code",
   "lot.passportHint": "This code identifies your gold on the public passport.",
+  "lot.codeHint": "This code identifies your batch.",
+  "lot.transportSoon": "Your batch is ready. Soon you will assign it a transport from the app.",
   "transports.title": "Transports",
   "transports.empty": "No transports yet.",
   "transports.new": "New transport",
@@ -537,13 +542,9 @@ type I18n = {
 const Ctx = createContext<I18n | null>(null);
 const KEY = "pmd.locale";
 
-function deviceLocale(): Locale {
-  if (!isEnabled("english")) return "es";
-  return getLocales()[0]?.languageCode === "en" ? "en" : "es";
-}
-
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(deviceLocale);
+  // Spanish first, whatever the phone's language; English only when the user switches (it is remembered).
+  const [locale, setLocaleState] = useState<Locale>("es");
 
   useEffect(() => {
     AsyncStorage.getItem(KEY).then((v) => {

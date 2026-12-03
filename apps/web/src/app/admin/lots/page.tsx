@@ -6,10 +6,9 @@ import { ErrorNotice, Loading, PageHead } from "@/components/ui";
 import { api, call, type Schemas } from "@/lib/api";
 import { useLoad } from "@/lib/hooks";
 import { useI18n } from "@/lib/i18n";
+import { lotStatuses } from "@/lib/lotStatuses";
 
 type Status = Schemas["LotStatus"];
-const STATUSES: Status[] = ["OPEN", "COMPLETED", "READY_FOR_TRANSPORT", "ASSIGNED_TO_TRANSPORT", "IN_TRANSIT", "DELIVERED",
-  "LAB_DISCREPANCY", "LAB_APPROVED", "SETTLED"];
 
 export default function AdminLots() {
   const { t } = useI18n();
@@ -25,7 +24,7 @@ export default function AdminLots() {
           {t("common.status")}
           <select value={filter} onChange={(e) => setFilter(e.target.value as Status | "ALL")}>
             <option value="ALL">{t("common.all")}</option>
-            {STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
+            {lotStatuses().map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
           </select>
         </label>
       </PageHead>

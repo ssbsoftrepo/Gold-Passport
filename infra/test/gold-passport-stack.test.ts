@@ -243,8 +243,8 @@ describe("web build", () => {
   it("calls the API on its own origin", () => {
     assert.equal(webBuildArgs("staging").NEXT_PUBLIC_API_BASE_URL, "");
   });
-  it("ships only Phase 1 to production and every feature to staging", () => {
-    assert.equal(webBuildArgs("production").NEXT_PUBLIC_RELEASE_PHASE, "1");
+  it("ships Phase 2 to production and every feature to staging", () => {
+    assert.equal(webBuildArgs("production").NEXT_PUBLIC_RELEASE_PHASE, "2");
     assert.equal(webBuildArgs("staging").NEXT_PUBLIC_RELEASE_PHASE, undefined);
   });
   it("adds Sentry only when a DSN is configured", () => {

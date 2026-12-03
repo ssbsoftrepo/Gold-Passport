@@ -9,12 +9,12 @@ describe("release switch", () => {
     for (const raw of [undefined, "", "0", "6", "x"]) expect(releasePhase(raw)).toBe(Infinity);
   });
 
-  it("releases sign-up and approval alone in phase 1", () => {
-    expect(shown(1)).toEqual(["onboarding"]);
+  it("releases sign-up, approval and the language switch in phase 1", () => {
+    expect(shown(1)).toEqual(["onboarding", "english"]);
   });
 
-  it("keeps the public passport, English and automatic ID checks out of the MVP", () => {
-    expect(shown(5)).toEqual(["onboarding", "batches", "transport", "plantFlow", "adminOverview"]);
+  it("keeps the public passport and automatic ID checks out of the MVP", () => {
+    expect(shown(5)).toEqual(["onboarding", "batches", "transport", "plantFlow", "english", "adminOverview"]);
     expect(shown(Infinity)).toEqual(Object.keys(FEATURE_PHASE));
   });
 });
