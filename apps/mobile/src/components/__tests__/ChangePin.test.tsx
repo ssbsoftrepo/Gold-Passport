@@ -8,7 +8,7 @@ jest.mock("@/lib/api", () => ({
   call: async (request: Promise<{ data: unknown }>) => (await request).data,
 }));
 const mockApi = (jest.requireMock("@/lib/api") as { api: Record<"GET" | "PUT", jest.Mock> }).api;
-const t = (key: string) => translate("en", key);
+const t = (key: string) => translate("es", key);
 const field = (label: string) => screen.getByLabelText(label);
 
 it("changes the PIN after confirming the current one", async () => {

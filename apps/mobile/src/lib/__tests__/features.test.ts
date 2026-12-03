@@ -14,14 +14,14 @@ describe("releasePhase", () => {
 describe("isEnabled", () => {
   const shown = (phase: number) => (Object.keys(FEATURE_PHASE) as Feature[]).filter((f) => isEnabled(f, phase));
 
-  it("releases sign-up and approval alone in phase 1", () => {
-    expect(shown(1)).toEqual(["onboarding"]);
+  it("releases sign-up, approval and the language switch in phase 1", () => {
+    expect(shown(1)).toEqual(["onboarding", "english"]);
   });
 
   it("adds each phase's features in order, and keeps the extras out of the MVP", () => {
-    expect(shown(2)).toEqual(["onboarding", "batches"]);
-    expect(shown(3)).toEqual(["onboarding", "batches", "transport"]);
-    expect(shown(5)).toEqual(["onboarding", "batches", "transport", "plantFlow"]);
+    expect(shown(2)).toEqual(["onboarding", "batches", "english"]);
+    expect(shown(3)).toEqual(["onboarding", "batches", "transport", "english"]);
+    expect(shown(5)).toEqual(["onboarding", "batches", "transport", "plantFlow", "english"]);
   });
 
   it("shows everything in development builds", () => {

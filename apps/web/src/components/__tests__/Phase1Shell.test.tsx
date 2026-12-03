@@ -61,7 +61,8 @@ it("gives PMD only the onboarding and users pages, and sends the overview to onb
     "/notifications",
   ]);
   expect(screen.queryByText("page content")).toBeNull();
-  expect(screen.queryByText(t("common.language"))).toBeNull();
+  // The language switch is in every release, for demos.
+  expect(screen.getByText(t("common.language"))).toBeTruthy();
 });
 
 it("shows a released page as usual", () => {

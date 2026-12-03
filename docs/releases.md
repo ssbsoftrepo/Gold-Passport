@@ -11,15 +11,17 @@ The table lives in `apps/mobile/src/lib/features.ts` and `apps/web/src/lib/featu
 | Phase | Users get | Phone app | Web (plant portal and PMD office) |
 | --- | --- | --- | --- |
 | 0 | Nothing visible: designs, database, cloud setup | | |
-| **1** | **Sign-in, sign-up and PMD approval** | Sign-in with phone number + PIN (no SMS), role, sign-up forms and documents, "pending approval", then "Your account is approved" with what is coming. Inbox and profile. | Plant sign-up. PMD: onboarding review (approve, request corrections) and users, with PIN resets |
+| **1** | **Sign-in, sign-up and PMD approval** | Sign-in with phone number + PIN (no SMS), role, sign-up forms and documents, "pending approval", then "Your account is approved" with what is coming. Inbox and profile. Spanish/English switch. | Plant sign-up. PMD: onboarding review (approve, request corrections) and users, with PIN resets. Spanish/English switch |
 | 2 | The miner's batches | Batches: photos with GPS, weight and purity, lab report | PMD: batches |
 | 3 | Transport | Partners, trips, pickup and delivery; the miner's Trips tab | Plant: incoming trips and partners. PMD: partner links and trips |
 | 4 | Plant, lab and payment | The miner's Payments tab | Plant: overview, received batches, lab check, payments. PMD: lab disagreements and payments |
 | 5 | Notifications, admin and go-live | | PMD: overview counts |
-| Later (Phase 2 of the product) | Not in the MVP | English, location along the road, the "far from the mine" warning, the field report | English, the public Gold Passport page, automatic ID check results |
+| Later (Phase 2 of the product) | Not in the MVP | Location along the road, the "far from the mine" warning, the field report | The public Gold Passport page, automatic ID check results |
 
 In a Phase 1 build:
-- the phone app is Spanish only, whatever the phone's language;
+- both apps open in Spanish, whatever the phone's or browser's language. A switch changes to English
+  and back (phone: sign-in screen and Profile; web: sign-in page and the menu), and the choice is
+  remembered. The switch is in every release, for demos;
 - a tab of a later phase disappears; the home tab of an approved miner or transporter shows
   "Your account is approved" and what is coming;
 - in the web office, PMD's menu has Onboarding and Users only, and the overview opens Onboarding;

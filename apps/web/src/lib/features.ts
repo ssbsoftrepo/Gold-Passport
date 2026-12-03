@@ -20,8 +20,8 @@ export const FEATURE_PHASE = {
   plantFlow: 4,
   /** Public Gold Passport page (later: a QR code on each batch). */
   publicPassport: LATER,
-  /** English alongside Spanish. */
-  english: LATER,
+  /** English alongside Spanish: a language switch in every release, for demos. */
+  english: 1,
   /** Back-office overview counts and statistics. */
   adminOverview: 5,
   /** Automatic identity check results next to PMD's manual review. */

@@ -1,5 +1,4 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getLocales } from "expo-localization";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { isNetworkError } from "./api";
 import { isEnabled } from "./features";
@@ -543,13 +542,9 @@ type I18n = {
 const Ctx = createContext<I18n | null>(null);
 const KEY = "pmd.locale";
 
-function deviceLocale(): Locale {
-  if (!isEnabled("english")) return "es";
-  return getLocales()[0]?.languageCode === "en" ? "en" : "es";
-}
-
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(deviceLocale);
+  // Spanish first, whatever the phone's language; English only when the user switches (it is remembered).
+  const [locale, setLocaleState] = useState<Locale>("es");
 
   useEffect(() => {
     AsyncStorage.getItem(KEY).then((v) => {
