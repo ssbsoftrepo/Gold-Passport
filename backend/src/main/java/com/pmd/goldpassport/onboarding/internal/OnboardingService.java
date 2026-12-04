@@ -114,7 +114,8 @@ public class OnboardingService implements ParticipantDirectory {
         OnboardingApplication app = get(applicationId);
         Instant now = Instant.now(clock);
         app.approve(admin.userId(), notes, now);
-        userAccounts.updateDisplayName(app.getUserId(), app.displayName());
+        String email = app.getEmail() != null && !app.getEmail().isBlank() ? app.getEmail() : null;
+        userAccounts.updateProfile(app.getUserId(), app.displayName(), email);
         publish(OnboardingEvent.Kind.APPROVED, app, admin, notesDetails(notes), now);
         return app;
     }

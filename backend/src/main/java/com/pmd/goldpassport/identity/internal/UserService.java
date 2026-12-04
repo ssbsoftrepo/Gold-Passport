@@ -114,8 +114,8 @@ public class UserService implements UserAccounts {
 
     @Override
     @Transactional
-    public void updateDisplayName(UUID userId, String displayName) {
-        users.findById(userId).ifPresent(u -> u.updateProfile(displayName, null, null, Instant.now(clock)));
+    public void updateProfile(UUID userId, String displayName, String email) {
+        users.findById(userId).ifPresent(u -> u.updateProfile(displayName, email, null, Instant.now(clock)));
     }
 
     @Override

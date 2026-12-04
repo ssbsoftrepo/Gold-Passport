@@ -18,7 +18,7 @@ public interface UserAccounts {
 
     List<UUID> userIdsWithRole(Role role);
 
-    void updateDisplayName(UUID userId, String displayName);
+    void updateProfile(UUID userId, String displayName, String email);
 
     /** Preferred language ({@code es} or {@code en}) for notifications. */
     String localeOf(UUID userId);
