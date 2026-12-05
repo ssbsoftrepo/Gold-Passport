@@ -1,7 +1,9 @@
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
+import * as Updates from "expo-updates";
 import { useEffect } from "react";
+import { Alert } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { startFieldLog } from "@/lib/fieldLog";
 import { I18nProvider, useI18n } from "@/lib/i18n";
@@ -20,6 +22,28 @@ function Navigator() {
   useEffect(() => {
     if (status !== "loading") void SplashScreen.hideAsync();
   }, [status]);
+
+  useEffect(() => {
+    if (__DEV__ || !Updates.isEnabled) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const check = await Updates.checkForUpdateAsync();
+        if (!check.isAvailable) return;
+        const result = await Updates.fetchUpdateAsync();
+        if (!result.isNew || cancelled) return;
+        Alert.alert(t("updates.readyTitle"), t("updates.readyBody"), [
+          { text: t("updates.later"), style: "cancel" },
+          { text: t("updates.restart"), onPress: () => void Updates.reloadAsync() },
+        ]);
+      } catch {
+        // Offline or transient update error: ignore silently.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [t]);
 
   return (
     <Stack

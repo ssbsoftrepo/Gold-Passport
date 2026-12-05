@@ -1,4 +1,6 @@
+import Constants from "expo-constants";
 import { router } from "expo-router";
+import * as Updates from "expo-updates";
 import { Share, View } from "react-native";
 import { api, call } from "@/lib/api";
 import { isEnabled } from "@/lib/features";
@@ -100,6 +102,9 @@ export function ProfileScreen() {
         </Section>
       )}
       <Button label={t("profile.signOut")} variant="quiet" onPress={() => signOut().then(() => router.replace("/login"))} />
+      <Muted>
+        {`${t("profile.version")} ${Constants.expoConfig?.version ?? "1.0.0"} (${Updates.channel ?? "local"} · ${Updates.updateId ? Updates.updateId.slice(0, 8) : t("profile.updateEmbedded")})`}
+      </Muted>
     </Screen>
   );
 }
